@@ -727,6 +727,8 @@ int main( int argc, char *argv[] )
 		fclose( fp2 ) ;
 	if ( hasBarcode )
 		fclose( fpBc ) ;
+	if ( hasUmi )
+		fclose( fpUmi ) ;
 	fclose( fpRef ) ; 
 	PrintLog( "Finish extracting reads." ) ;
 	return 0 ;
