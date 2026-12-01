@@ -807,9 +807,21 @@ int main( int argc, char *argv[] )
 			if ( !strcmp( barcodeFile.seq, "missing_barcode" ) && !keepMissingBarcode )
 			{
 				if ( hasMate )
-					mateReads.Next() ;
+				{
+					if ( !mateReads.Next() )
+					{
+						fprintf( stderr, "The two mate-pair read files have different number of reads.\n" ) ;
+						exit( 1 ) ;
+					}
+				}
 				if ( hasUmi )
-					umiFile.Next() ;
+				{
+					if ( !umiFile.Next() )
+					{
+						fprintf( stderr, "Read file and cell-UMI file have different number of reads.\n" ) ;
+						exit( 1 ) ;
+					}
+				}
 				continue ;
 			}
 
