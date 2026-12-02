@@ -720,6 +720,8 @@ int main( int argc, char *argv[] )
 			free( readBatch2 ) ;
 		if ( hasBarcode )
 			free( barcodeBatch ) ;
+		if ( hasUmi )
+			free( umiBatch ) ;
 		pthread_attr_destroy( &attr ) ;
 	}
 	fclose( fp1 ) ;
@@ -727,6 +729,8 @@ int main( int argc, char *argv[] )
 		fclose( fp2 ) ;
 	if ( hasBarcode )
 		fclose( fpBc ) ;
+	if ( hasUmi )
+		fclose( fpUmi ) ;
 	fclose( fpRef ) ; 
 	PrintLog( "Finish extracting reads." ) ;
 	return 0 ;

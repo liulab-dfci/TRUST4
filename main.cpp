@@ -798,14 +798,30 @@ int main( int argc, char *argv[] )
 		int umi = -1 ;
 		if ( hasBarcode )
 		{
-			barcodeFile.Next() ;
+			if (!barcodeFile.Next() )
+			{
+				fprintf( stderr, "Read file and barcode file have different number of reads.\n" ) ;
+				exit( 1 ) ;
+			}
 			
 			if ( !strcmp( barcodeFile.seq, "missing_barcode" ) && !keepMissingBarcode )
 			{
 				if ( hasMate )
-					mateReads.Next() ;
+				{
+					if ( !mateReads.Next() )
+					{
+						fprintf( stderr, "The two mate-pair read files have different number of reads.\n" ) ;
+						exit( 1 ) ;
+					}
+				}
 				if ( hasUmi )
-					umiFile.Next() ;
+				{
+					if ( !umiFile.Next() )
+					{
+						fprintf( stderr, "Read file and cell-UMI file have different number of reads.\n" ) ;
+						exit( 1 ) ;
+					}
+				}
 				continue ;
 			}
 
@@ -830,7 +846,12 @@ int main( int argc, char *argv[] )
 
 		if ( hasUmi )
 		{
-			umiFile.Next() ;
+			if (!umiFile.Next() )
+			{
+				fprintf( stderr, "Read file and cell-UMI file have different number of reads.\n" ) ;
+				exit( 1 ) ;
+			}
+
 			std::string s(umiFile.seq) ;
 			if ( umiStrToInt.find(s) != umiStrToInt.end())
 				umi = umiStrToInt[s] ;
@@ -909,6 +930,24 @@ int main( int argc, char *argv[] )
 					PrintLog( "Read in %d reads.", i ) ;
 			}
 		}
+	}
+
+	if (hasMate && mateReads.Next())
+	{
+		fprintf( stderr, "The two mate-pair read files have different number of reads.\n" ) ;
+		exit( 1 ) ;
+	}
+
+	if (hasBarcode && barcodeFile.Next())
+	{
+		fprintf( stderr, "Read file and barcode file have different number of reads.\n" ) ;
+		exit( 1 ) ;
+	}
+
+	if (hasUmi && umiFile.Next())
+	{
+		fprintf( stderr, "Read file and cell-UMI file have different number of reads.\n" ) ;
+		exit( 1 ) ;
 	}
 
 	if (readBuffer.size() > 0)
