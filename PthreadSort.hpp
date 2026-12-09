@@ -171,15 +171,16 @@ public:
   static void Sort(T *S, size_t n, size_t threadCnt, bool (*comp)(const T&, const T&) = NULL)
   {
     size_t i, j ;
+    
+    if (n / 10000 < threadCnt)
+      threadCnt = n / 10000 ;
+    
     if (n < threadCnt || n < 10000 || threadCnt == 1)
     {
       StdSort(S, n, comp) ;
       return ;
     }
 
-    if (n / 10000 < threadCnt)
-      threadCnt = n / 10000 ;
-    
     pthread_t *threads = new pthread_t[threadCnt] ;
     pthread_attr_t attr ;
 
