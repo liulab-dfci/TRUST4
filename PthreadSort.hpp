@@ -176,6 +176,9 @@ public:
       StdSort(S, n, comp) ;
       return ;
     }
+
+    if (n / 10000 < threadCnt)
+      threadCnt = n / 10000 ;
     
     pthread_t *threads = new pthread_t[threadCnt] ;
     pthread_attr_t attr ;
