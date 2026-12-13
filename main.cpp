@@ -11,6 +11,7 @@
 #include "KmerCount.hpp"
 #include "SeqSet.hpp"
 #include "AlignAlgo.hpp"
+#include "PthreadSort.hpp"
 
 char usage[] = "./trust4 [OPTIONS]:\n"
 		"Required:\n"
@@ -1114,7 +1115,8 @@ int main( int argc, char *argv[] )
 		}
 	}
 	
-	std::sort( sortedReads.begin(), sortedReads.end() ) ;
+	//std::sort( sortedReads.begin(), sortedReads.end() ) ;
+  PthreadSort<struct _sortRead>::Sort(&sortedReads.front(), readCnt, threadCnt) ;
 	PrintLog( "Finish sorting the reads." ) ;
 
 	// Quickly annoate the reads.
@@ -1162,7 +1164,8 @@ int main( int argc, char *argv[] )
 	if (hasBarcode)
 	{
 		// Sort barcode afterwards so annotation can reuse same sequence from different barcode
-		std::sort( sortedReads.begin(), sortedReads.end(), CompReadWithBarcode ) ;
+		//std::sort( sortedReads.begin(), sortedReads.end(), CompReadWithBarcode ) ;
+    PthreadSort<struct _sortRead>::Sort(&sortedReads.front(), readCnt, threadCnt, CompReadWithBarcode) ;
 
 		PrintLog("Get barcode-wise kmer count.") ;
 		if (threadCnt == 1)
