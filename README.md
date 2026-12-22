@@ -31,7 +31,7 @@ TRUST4 is also available form [Bioconda](https://anaconda.org/bioconda/trust4). 
 
 	Usage: ./run-trust4 [OPTIONS]
 		Required:
-			-b STRING: path to bam file
+			-b STRING: path to coordinate sorted bam file
 			-1 STRING -2 STRING: path to paired-end read files
 			-u STRING: path to single-end read file
 			-f STRING: path to the fasta file coordinate and sequence of V/D/J/C genes
@@ -68,6 +68,8 @@ TRUST4 is also available form [Bioconda](https://anaconda.org/bioconda/trust4). 
 ### Input/Output
 
 The primary input to TRUST4 is the alignment of RNA-seq reads in BAM format(-b), the file containing the genomic sequence and coordinate of V,J,C genes(-f), and the reference database sequence containing annotation information, such as IMGT (--ref).
+
+The BAM input supplied with `-b` must be sorted by genomic coordinate, not by read name. The BAM extractor assumes coordinate-sorted alignments.
 
 An alternative input to TRUST4 is the raw RNA-seq files in fasta/fastq format (-1/-2 for paired; -u for single-end). You still need the files like -f, --ref from above. In this case, you can directly use IMGT's seuqence file for -f. 
 
