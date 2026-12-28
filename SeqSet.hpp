@@ -8871,6 +8871,8 @@ public:
 				{
 					if (j < jstart)
 					{
+						if (align[k][l] != EDIT_INSERT)
+							++m ;
 						++j ;
 						continue ;
 					}
@@ -8893,7 +8895,10 @@ public:
 				else
 				{
 					if (j < jstart)
+					{
+						++m ;
 						continue ;
+					}
 
 					buffer2[i] = '-' ;
 					buffer3[i] = seq[m] ;
@@ -9071,10 +9076,10 @@ public:
 						&& !(align[i] == EDIT_MISMATCH && align[j] == EDIT_MATCH))
 					break ;
 			char op = 'M' ;
-			if (align[i] == EDIT_INSERT) // AIRR cigar is with respect to the query. My alignment algorithm is the operation on the reference.
-				op = 'D' ;
-			else if (align[i] == EDIT_DELETE)
+			if (align[i] == EDIT_INSERT) // The base is in the read but not in the germline gene.
 				op = 'I' ;
+			else if (align[i] == EDIT_DELETE)
+				op = 'D' ;
 			sprintf(cigar + strlen(cigar), "%d%c", j - i, op) ;
 					
 			i = j ;
